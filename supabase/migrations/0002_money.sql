@@ -50,7 +50,7 @@ begin
   end if;
 
   create temp table if not exists basket (listing uuid primary key, qty integer) on commit delete rows;
-  delete from pg_temp.basket;
+  delete from pg_temp.basket where true; -- hosted Supabase refuses a delete or update without a where
   insert into pg_temp.basket select (i->>'listing')::uuid, sum((i->>'qty')::integer) from jsonb_array_elements(p_items) i group by 1;
   if exists (select 1 from pg_temp.basket where qty is null or qty not between 1 and 1000) then raise exception 'bad_basket'; end if;
   perform 1 from public.listings where id in (select listing from pg_temp.basket) order by id for no key update;

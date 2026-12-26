@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { after, test } from "node:test";
 import { rpcOn, startCluster } from "./pg.ts";
 import { addUp, statementLine } from "../lib/statement.ts";
@@ -63,4 +63,11 @@ test("every line of the payout statement adds up, and its totals are what the le
   }
   assert.ok(seen, "the sample has a payout that was partly taken back");
   await drop();
+});
+test("no delete or update without a where: hosted Supabase refuses those in calls through its API", () => {
+  const dir = new URL("../supabase/migrations/", import.meta.url);
+  const sql = readdirSync(dir).map((f) => readFileSync(new URL(f, dir), "utf8")).join("\n").replace(/--[^\n]*/g, "");
+  const all = [...sql.matchAll(/\b(?:delete\s+from|update\s+[\w.]+(?:\s+\w+)?\s+set)\b[^;]*;/gi)].map((m) => m[0]);
+  assert.ok(all.length > 20, `only ${all.length} statements found`);
+  assert.deepEqual(all.filter((s) => !/\bwhere\b/i.test(s)), []);
 });

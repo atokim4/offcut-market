@@ -39,7 +39,7 @@ begin
   execute 'truncate ' || (select string_agg(format('public.%I', x), ', ') from unnest(private.demo_tables()) x where x <> 'standin_books') || ' restart identity';
   -- After the truncate: whoever is still writing to the old stand-in books finds another version and starts over.
   select s.version into was_version from public.standin_books s for update;
-  delete from public.standin_books;
+  delete from public.standin_books where true; -- see place_order
   foreach t in array private.demo_tables() loop
     select string_agg(format('%I', attname), ', ' order by attnum),
       string_agg(case when atttypid = 'timestamptz'::regtype then format('x.%I + $2', attname) else format('x.%I', attname) end, ', ' order by attnum)
@@ -49,7 +49,7 @@ begin
   end loop;
   perform setval('public.journals_id_seq', (select coalesce(max(id), 0) + 1 from public.journals), false),
     setval('public.ledger_entries_id_seq', (select coalesce(max(id), 0) + 1 from public.ledger_entries), false);
-  update public.standin_books s set version = greatest(s.version, was_version + 1);
+  update public.standin_books s set version = greatest(s.version, was_version + 1) where true;
   if to_regclass('auth.users') is not null then
     execute 'delete from auth.users where is_anonymous';
     perform public.restore_demo_people();
