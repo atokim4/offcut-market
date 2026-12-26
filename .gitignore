@@ -1,0 +1,11 @@
+node_modules
+.next
+.open-next
+.env*
+!.env.example
+results/tmp
+next-env.d.ts
+*.tsbuildinfo
+.wrangler
+dist
+.tools

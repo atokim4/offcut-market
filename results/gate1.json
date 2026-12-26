@@ -1,0 +1,61 @@
+{
+  "seeds": 300,
+  "first": 10001,
+  "payments": "simulated",
+  "ours": {
+    "runs": 300,
+    "clean": 300,
+    "seedsWith": {},
+    "counts": {
+      "orders": 2439,
+      "charged": 1856,
+      "transfers": 1008,
+      "reversals": 177,
+      "refunds": 1139,
+      "refundsAfterPayout": 540,
+      "disputes": 310,
+      "lost": 536,
+      "doubled": 1186,
+      "deaths": 2672,
+      "lostAnswers": 1226,
+      "serviceErrors": 395,
+      "soldOut": 2955,
+      "forgottenKeys": 20,
+      "debts": 29,
+      "stalls": 5460
+    },
+    "wrong": [],
+    "errors": []
+  },
+  "simple": {
+    "runs": 300,
+    "clean": 4,
+    "seedsWith": {
+      "refund wrong": 71,
+      "expired but charged": 157,
+      "oversold": 143,
+      "seller paid twice": 78,
+      "seller overpaid": 194,
+      "books wrong": 275,
+      "seller underpaid": 157
+    },
+    "counts": {
+      "orders": 2796,
+      "charged": 2315,
+      "transfers": 2199,
+      "reversals": 207,
+      "refunds": 1061,
+      "refundsAfterPayout": 0,
+      "disputes": 332,
+      "lost": 492,
+      "doubled": 1135,
+      "deaths": 1069,
+      "lostAnswers": 402,
+      "serviceErrors": 506,
+      "soldOut": 1625,
+      "forgottenKeys": 0,
+      "debts": 0,
+      "stalls": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+caught  1. a new idempotency key for every try: 5 of 24 seeds (refund wrong, not finished, seller underpaid, books wrong, seller paid twice, seller overpaid)
+caught  2. transfers on their way are not counted when planning: 1 of 24 seeds (seller paid twice, seller underpaid)
+caught  3. a refund does not lower what the seller gets: 20 of 24 seeds (seller overpaid)
+caught  4. stock is read and written without a lock: 13 of 24 seeds (oversold, books wrong; errors: new row for relation "listings" violates check constraint "listings_check")
+caught  5. the fee is rounded down: 17 of 24 seeds (seller paid twice, seller overpaid, books wrong)
+caught  6. goods go back on sale without closing the payment: 13 of 24 seeds (expired but charged, books wrong; errors: order 3f5070cf-c46d-40ba-8c08-abb377c7c005 was paid after it expired)
+caught  7. a dispute does not stop the payout: 1 of 24 seeds (seller overpaid)
+caught  8. a finished operation is booked again: 9 of 24 seeds (books wrong)

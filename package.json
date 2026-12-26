@@ -1,0 +1,39 @@
+{
+  "name": "offcut-market",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:cloudflare": "node scripts/cloudflare.mjs",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc --noEmit",
+    "test": "node --test --test-reporter=spec test/*.test.ts",
+    "faults": "node test/faults/all.ts",
+    "faults:planted": "node test/faults/planted.ts"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "@types/node": "22.20.5",
+    "@types/pg": "8.20.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "bcryptjs": "3.0.3",
+    "pg": "8.22.0",
+    "playwright-core": "1.66.1",
+    "typescript": "6.0.3",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
