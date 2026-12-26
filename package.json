@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "start": "node --max-old-space-size=384 node_modules/next/dist/bin/next start -H 0.0.0.0",
     "build": "next build",
     "build:cloudflare": "node scripts/cloudflare.mjs",
     "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc --noEmit",
@@ -18,15 +19,11 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.21.2",
-    "@types/node": "22.20.5",
     "@types/pg": "8.20.0",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "19.3.0",
     "axe-core": "4.14.1",
     "bcryptjs": "3.0.3",
     "pg": "8.22.0",
     "playwright-core": "1.66.1",
-    "typescript": "6.0.3",
     "wrangler": "^4.177.0"
   },
   "dependencies": {
@@ -34,6 +31,10 @@
     "@supabase/supabase-js": "^2.121.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "typescript": "6.0.3",
+    "@types/node": "22.20.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "19.3.0"
   }
 }

@@ -26,7 +26,7 @@ All of them live in Postgres (`supabase/migrations/0002_money.sql`), so two serv
 - Every call that moves money is written down before it is sent. The row's id is the idempotency key. After a lost answer the
   service is asked what happened instead of guessing.
 - Messages from the payment service are only a hint to go and look. They may come twice, late, in any order, or never: a sweep
-  every few minutes finds what was missed.
+  on a timer finds what was missed.
 
 ## How it is tested
 `npm run faults 300 1` plays 300 random market stories: messages repeated, swapped, late or lost, processes killed between any two
@@ -44,10 +44,11 @@ about a real payment service.
 Is the checker any good? `npm run faults:planted` puts eight bugs into the code, one at a time. It finds all eight
 ([results/planted.txt](results/planted.txt)); some show up in only a few of 24 stories, so small runs prove little.
 
-Besides that: `npm test` (rules, access rights, photos, statement, reset), `dev/walk.sh` (39 steps through the packed Worker without
-a browser, forged messages and a hijacked demo account included), `dev/walk.sh test/attack.ts` (57 forms sent with somebody else's session,
+Besides that: `npm test` (rules, access rights, photos, statement, reset), `dev/walk.sh` (39 steps through the built app without
+a browser, behind an HTTPS proxy like a host's; forged messages and a hijacked demo account included), `dev/walk.sh test/attack.ts` (57 forms sent with somebody else's session,
 checkout, receipt and refund pressed several times at once) and `dev/walk.sh test/look.ts` (every page in Chrome, both languages,
-390 and 1280 px, with axe-core).
+390 and 1280 px, with axe-core). `SLOW=1 bash dev/walk.sh test/small.ts` lets the app run about a tenth of the time, sends pages, actions and 1 MB
+photos, and fails above 400 MB of memory (203 MB in the last run).
 
 ## Run it
 Needs Node 22.18 or newer, a Supabase project and a few minutes.
@@ -55,10 +56,17 @@ Needs Node 22.18 or newer, a Supabase project and a few minutes.
 npm ci && cp .env.example .env.local      # fill it in; WEBHOOK_SECRET and SWEEP_SECRET are long random words of your own
 ```
 In Supabase: run the files of `supabase/migrations` in order. For the demo data also `DEMO_PASSWORD=… node dev/fill-seed.ts > seed-filled.sql`
-and run that; switch on anonymous sign-ins (Authentication → Sign In). Then `npm run dev`, or `npm run build:cloudflare` for a folder that
-Cloudflare Pages takes.
+and run that; switch on anonymous sign-ins (Authentication → Sign In). Then `npm run dev`, or as on a server:
+```bash
+npm ci --omit=dev && npm run build && PORT=10000 npm start
+```
+It is a plain Node server that reads its settings from the environment. `npm run build:cloudflare` packs it for Cloudflare Pages instead, but
+pages take 15 to 27 ms of CPU there and the free plan allows 10.
 
-Something has to `POST /api/sweep` with `Authorization: Bearer $SWEEP_SECRET` every few minutes; on a demo also `/api/reset` at night.
+`node front/build.mjs https://ADDRESS-OF-THE-SHOP` writes `front/dist`: a static front page in both languages that opens at once and wakes the
+shop if its host puts it to sleep. `front/check.ts` tests it, `front/shots.ts` takes its pictures from the running app.
+
+Something has to `POST /api/sweep` with `Authorization: Bearer $SWEEP_SECRET` every now and then (a sale waits for it only when a message got lost or a hold period ended); on a demo also `/api/reset` at night.
 `DEMO_MODE=1` keeps visitors' listings and shop names out of public view.
 
 The tests bring their own database. They look for `pg/bin`, `bin/postgrest` and `auth/auth` (Postgres 16 or newer, PostgREST and Supabase Auth

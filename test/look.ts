@@ -23,7 +23,7 @@ async function look(page: Page, name: string, path?: string) {
   }
 }
 async function visit(browser: Browser, lang: "en" | "fr", role: string, tour: (p: Page, l: string) => Promise<void>) {
-  const page = await (await browser.newContext({ bypassCSP: true, locale: lang === "fr" ? "fr-CA" : "en-CA" })).newPage();
+  const page = await (await browser.newContext({ bypassCSP: true, ignoreHTTPSErrors: true, locale: lang === "fr" ? "fr-CA" : "en-CA" })).newPage();
   page.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) { bad++; console.log(`FAIL ${lang} ${role} console: ${m.text().slice(0, 300)}`); } });
   page.on("pageerror", (e) => { bad++; console.log(`FAIL ${lang} ${role} page error: ${e.message.slice(0, 300)}`); });
   try {
