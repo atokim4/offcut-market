@@ -6,6 +6,8 @@ sellers. The buyer pays once, the payment is split, and each seller's part is he
 This is a personal project. The shops are made up, and **payments and payouts are simulated**: they run against a stand-in
 in `src/standin`, not against Stripe or any other real service.
 
+**Try it: https://offcut-market.pages.dev** (the shop behind it sleeps when nobody is there and needs a moment to wake up).
+
 ![One payment, sawn into the parts of three sellers](images/basket.png)
 
 ## What it does
@@ -37,8 +39,8 @@ shares no code with the app then compares the service's books with the database.
 |---|---|---|
 | stories with nothing wrong | 300 | 1 |
 
-The simple version pays out inside the webhook, without locks or a sweep. In the 300 stories of this app: 2,513 orders, 2,527 killed
-processes, 526 lost and 1,208 repeated messages, 569 refunds after the seller had been paid. That is a test on made-up stories, no promise
+The simple version pays out inside the webhook, without locks or a sweep. In the 300 stories of this app: 2,463 orders, 2,675 killed
+processes, 552 lost and 1,198 repeated messages, 535 refunds after the seller had been paid. That is a test on made-up stories, no promise
 about a real payment service.
 
 Is the checker any good? `npm run faults:planted` puts eight bugs into the code, one at a time. It finds all eight
